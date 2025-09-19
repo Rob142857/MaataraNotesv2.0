@@ -1,0 +1,32 @@
+name = "notes-ma-atara-io"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "notes-ma-atara-io-prod"
+
+# Domain routing
+routes = [
+  { pattern = "notes.ma-atara.io", zone_name = "ma-atara.io" },
+  { pattern = "notes.ma-atara.io/*", zone_name = "ma-atara.io" }
+]
+
+# R2 bucket for Veritas blocks
+[[r2_buckets]]
+binding = "VERITAS_BLOCKS"
+bucket_name = "maataranotes-blocks"
+
+# Environment variables
+[vars]
+WORKER_ENV = "production"
+API_BASE_URL = "https://notes.ma-atara.io"
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "."
+
+# Deployment settings
+[deploy]
+strategy = "rolling"
